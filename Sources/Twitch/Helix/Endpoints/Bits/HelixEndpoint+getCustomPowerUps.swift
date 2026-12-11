@@ -1,27 +1,38 @@
 import Foundation
 
 extension HelixEndpoint {
-  /// Gets the authenticated broadcaster’s custom Bits Power-ups.
+  /// Gets a broadcaster’s custom Bits Power-ups.
   ///
-  /// Requires a user access token with `bits:read`. The broadcaster must match the
-  /// token’s user. At most 50 Power-up IDs may be supplied.
+  /// A user access token requires `bits:read` or `channel:manage:power_ups` and must
+  /// match the broadcaster. With an app access token, the broadcaster must have
+  /// granted the app either scope.
   ///
   /// See the [Twitch reference](
   /// https://dev.twitch.tv/docs/api/reference/bits/#get-custom-power-up
   /// ) for account requirements and request limits.
   ///
-  /// - Parameter powerUpIDs: IDs to filter by; an empty array requests all custom Power-ups.
+  /// - Parameters:
+  ///   - powerUpIDs: Up to 50 IDs to filter by. An empty array applies no ID filter.
+  ///   - broadcasterID: The broadcaster’s user ID. Required for app tokens and defaults
+  ///     to the token’s user ID for user tokens.
+  ///   - onlyManageableRewards: Whether to return only Power-ups the calling app can manage.
   public static func getCustomPowerUps(
-    powerUpIDs: [String] = []
+    powerUpIDs: [String] = [],
+    broadcasterID: String? = nil,
+    onlyManageableRewards: Bool? = nil
   ) -> HelixEndpoint<[CustomPowerUp]> {
     .init(
       method: "GET", path: "bits/custom_power_ups",
-      authentication: .user,
+      authentication: .either,
       queryItems: { credentials in
         [
-          ("broadcaster_id", try credentials.requireUserID(parameter: "broadcaster_id"))
-        ]
-          + powerUpIDs.map { ("id", $0) }
+          (
+            "broadcaster_id",
+            try credentials.resolveUserID(
+              broadcasterID, parameter: "broadcaster_id", matchingToken: true)
+          ),
+          ("only_manageable_rewards", onlyManageableRewards.map(String.init)),
+        ] + powerUpIDs.map { ("id", $0) }
       },
       responseType: CustomPowerUp.self, makeResponse: { $0.data })
   }

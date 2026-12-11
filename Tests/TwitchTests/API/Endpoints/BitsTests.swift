@@ -32,6 +32,81 @@ struct BitsTests {
   }
 
   @Test
+  func getManageableCustomPowerUpsWithAppToken() async throws {
+    let harness = HelixTestHarness(
+      credentials: .app(accessToken: "app-token", clientID: "client-id"))
+    let url = try #require(
+      URL(
+        string:
+          "https://api.twitch.tv/helix/bits/custom_power_ups?broadcaster_id=274637212&only_manageable_rewards=true"
+      ))
+
+    await harness.session.stub(url: url, body: MockedData.getCustomPowerUpsJSON)
+
+    let powerUps =
+      (try await harness.twitch.helix(
+        for: .getCustomPowerUps(broadcasterID: "274637212", onlyManageableRewards: true))).value
+
+    #expect(powerUps.first?.broadcasterID == "274637212")
+  }
+
+  @Test
+  func createCustomPowerUp() async throws {
+    let url = try #require(
+      URL(string: "https://api.twitch.tv/helix/bits/custom_power_ups?broadcaster_id=1234"))
+
+    await harness.session.stub(url: url, method: "POST", body: MockedData.getCustomPowerUpsJSON)
+
+    let powerUp =
+      (try await harness.twitch.helix(
+        for: .createCustomPowerUp(title: "game analysis", bits: 100, backgroundColor: "#00FF00")))
+      .value
+
+    #expect(powerUp.title == "game analysis")
+    #expect(powerUp.bits == 100)
+    let body = try #require(await harness.session.lastRequest()?.httpBody)
+    let fields = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
+    #expect(fields["title"] as? String == "game analysis")
+    #expect(fields["bits"] as? Int == 100)
+    #expect(fields["background_color"] as? String == "#00FF00")
+  }
+
+  @Test
+  func updateCustomPowerUpWithAppToken() async throws {
+    let harness = HelixTestHarness(
+      credentials: .app(accessToken: "app-token", clientID: "client-id"))
+    let powerUpID = "92af127c-7326-4483-a52b-b0da0be61c02"
+    let url = try #require(
+      URL(
+        string: "https://api.twitch.tv/helix/bits/custom_power_ups"
+          + "?broadcaster_id=274637212&id=\(powerUpID)"
+      ))
+
+    await harness.session.stub(url: url, method: "PATCH", body: MockedData.getCustomPowerUpsJSON)
+
+    let powerUp =
+      (try await harness.twitch.helix(
+        for: .updateCustomPowerUp(powerUpID, broadcasterID: "274637212", isPaused: false))).value
+
+    #expect(powerUp.id == powerUpID)
+    #expect(powerUp.isPaused == false)
+    let body = try #require(await harness.session.lastRequest()?.httpBody)
+    let fields = try #require(JSONSerialization.jsonObject(with: body) as? [String: Bool])
+    #expect(fields == ["is_paused": false])
+  }
+
+  @Test
+  func deleteCustomPowerUp() async throws {
+    let url = try #require(
+      URL(string: "https://api.twitch.tv/helix/bits/custom_power_ups?broadcaster_id=1234&id=reward")
+    )
+
+    await harness.session.stub(url: url, method: "DELETE", status: 204)
+
+    try await harness.twitch.helix(for: .deleteCustomPowerUp("reward"))
+  }
+
+  @Test
   func getExtensionTransactions() async throws {
     let harness = HelixTestHarness(
       credentials: .app(accessToken: "app-token", clientID: "client-id"))
