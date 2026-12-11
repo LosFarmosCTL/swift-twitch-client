@@ -5,6 +5,8 @@ Successful CI on main prepares a draft release; publishing remains manual. -->
 
 ## Unreleased
 
+## 1.2.0
+
 ### Features
 
 - Add Helix endpoints to create, update, and delete Custom Power-ups.
