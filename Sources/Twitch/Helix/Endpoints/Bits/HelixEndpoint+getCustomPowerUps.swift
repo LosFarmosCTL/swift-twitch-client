@@ -1,6 +1,18 @@
 import Foundation
 
 extension HelixEndpoint {
+  /// Gets the authenticated broadcaster’s custom Bits Power-ups.
+  ///
+  /// To specify a broadcaster or filter for Power-ups the calling app can manage, use
+  /// ``getCustomPowerUps(powerUpIDs:broadcasterID:onlyManageableRewards:)``.
+  ///
+  /// - Parameter powerUpIDs: Up to 50 IDs to filter by. An empty array applies no ID filter.
+  public static func getCustomPowerUps(
+    powerUpIDs: [String] = []
+  ) -> HelixEndpoint<[CustomPowerUp]> {
+    getCustomPowerUps(powerUpIDs: powerUpIDs, broadcasterID: nil, onlyManageableRewards: nil)
+  }
+
   /// Gets a broadcaster’s custom Bits Power-ups.
   ///
   /// A user access token requires `bits:read` or `channel:manage:power_ups` and must
