@@ -47,6 +47,7 @@
         "streak_months": null,
         "sub_tier": "1000",
         "is_prime": false,
+        "is_free_trial": true,
         "is_gift": false,
         "gifter_is_anonymous": null,
         "gifter_user_id": null,

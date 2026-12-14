@@ -1,13 +1,13 @@
 {
-  "originHash" : "36622f1892a83fd8a13416f7c0d83221b5cdc7d21e011787b9a9f1754ed5df58",
+  "originHash" : "fefc8a6431440ce061b367edbc9c8be9f71a08494b91e26a343557af910c9e45",
   "pins" : [
     {
       "identity" : "twitchirc",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/LosFarmosCTL/TwitchIRC",
       "state" : {
-        "revision" : "59b5bb0ddd75db6fc1bfcfe3b58a42338833f1e2",
-        "version" : "2.1.0"
+        "revision" : "09d2f13aff841d656705e93acbd8cc160308c786",
+        "version" : "2.2.0"
       }
     }
   ],

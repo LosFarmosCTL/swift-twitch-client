@@ -38,7 +38,9 @@ struct SubscriptionsTests {
     #expect(subscribers.first?.gifter?.id == "12826")
     #expect(subscribers.first?.gifter?.login == "twitch")
     #expect(subscribers.first?.gifter?.displayName == "Twitch")
+    #expect(subscribers.first?.isFreeTrial == true)
     #expect(subscribers.last?.gifter == nil)
+    #expect(subscribers.last?.isFreeTrial == false)
   }
 
   @Test
@@ -59,5 +61,6 @@ struct SubscriptionsTests {
 
     #expect(subscription?.broadcasterID == "141981764")
     #expect(subscription?.gifter?.id == "12826")
+    #expect(subscription?.isFreeTrial == true)
   }
 }

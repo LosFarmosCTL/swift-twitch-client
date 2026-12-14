@@ -8,6 +8,7 @@
       "gifter_login": "twitch",
       "gifter_name": "Twitch",
       "is_gift": true,
+      "is_free_trial": true,
       "tier": "1000"
     }
   ]

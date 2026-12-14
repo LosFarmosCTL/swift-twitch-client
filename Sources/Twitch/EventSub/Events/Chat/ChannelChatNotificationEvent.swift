@@ -419,22 +419,27 @@ extension ChannelChatNotificationEvent {
     public let isPrime: Bool
     /// The number of months included in the subscription.
     public let durationMonths: Int
+    /// Whether the notice is for the start of a free trial.
+    public let isFreeTrial: Bool
 
     /// Creates a `SubNotice` value.
     public init(
       subscriptionTier: SubscriptionTier,
       isPrime: Bool,
-      durationMonths: Int
+      durationMonths: Int,
+      isFreeTrial: Bool = false
     ) {
       self.subscriptionTier = subscriptionTier
       self.isPrime = isPrime
       self.durationMonths = durationMonths
+      self.isFreeTrial = isFreeTrial
     }
 
     enum CodingKeys: String, CodingKey {
       case subscriptionTier = "subTier"
       case isPrime
       case durationMonths
+      case isFreeTrial
     }
   }
 
@@ -456,6 +461,9 @@ extension ChannelChatNotificationEvent {
     /// subscription.
     public let gift: Gift?
 
+    /// Whether the notice is for the start of a free trial.
+    public let isFreeTrial: Bool
+
     /// Creates a `ResubNotice` value.
     public init(
       cumulativeMonths: Int,
@@ -463,7 +471,8 @@ extension ChannelChatNotificationEvent {
       streakMonths: Int? = nil,
       subscriptionTier: SubscriptionTier,
       isPrime: Bool? = nil,
-      gift: Gift? = nil
+      gift: Gift? = nil,
+      isFreeTrial: Bool = false
     ) {
       self.cumulativeMonths = cumulativeMonths
       self.durationMonths = durationMonths
@@ -471,6 +480,7 @@ extension ChannelChatNotificationEvent {
       self.subscriptionTier = subscriptionTier
       self.isPrime = isPrime
       self.gift = gift
+      self.isFreeTrial = isFreeTrial
     }
 
     enum CodingKeys: String, CodingKey {
@@ -479,6 +489,7 @@ extension ChannelChatNotificationEvent {
       case streakMonths
       case subscriptionTier = "subTier"
       case isPrime
+      case isFreeTrial
       case isGift
       case gifterIsAnonymous
       case gifterID = "gifterUserId"
@@ -496,6 +507,7 @@ extension ChannelChatNotificationEvent {
       subscriptionTier = try container.decode(
         SubscriptionTier.self, forKey: .subscriptionTier)
       isPrime = try container.decodeIfPresent(Bool.self, forKey: .isPrime)
+      isFreeTrial = try container.decode(Bool.self, forKey: .isFreeTrial)
       gift = try? Gift(from: decoder)
     }
 

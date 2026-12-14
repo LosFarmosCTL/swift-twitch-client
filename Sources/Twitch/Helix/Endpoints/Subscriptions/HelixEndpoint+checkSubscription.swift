@@ -59,19 +59,24 @@ public struct Subscription: Decodable, Sendable {
   /// The subscription tier.
   public let tier: SubscriptionTier
 
+  /// Whether the subscription is currently in a free trial.
+  public let isFreeTrial: Bool
+
   /// Creates a `Subscription` value.
   public init(
     broadcasterID: String,
     broadcasterLogin: String,
     broadcasterDisplayName: String,
     gifter: SubscriptionGifter? = nil,
-    tier: SubscriptionTier
+    tier: SubscriptionTier,
+    isFreeTrial: Bool = false
   ) {
     self.broadcasterID = broadcasterID
     self.broadcasterLogin = broadcasterLogin
     self.broadcasterDisplayName = broadcasterDisplayName
     self.gifter = gifter
     self.tier = tier
+    self.isFreeTrial = isFreeTrial
   }
 
   enum CodingKeys: String, CodingKey {
@@ -83,6 +88,7 @@ public struct Subscription: Decodable, Sendable {
     case gifterLogin
     case gifterDisplayName = "gifterName"
     case tier
+    case isFreeTrial
   }
 
   /// Decodes a subscription, including gifter details only for gifted subscriptions.
@@ -104,6 +110,7 @@ public struct Subscription: Decodable, Sendable {
     }
 
     self.tier = try container.decode(SubscriptionTier.self, forKey: .tier)
+    self.isFreeTrial = try container.decode(Bool.self, forKey: .isFreeTrial)
   }
 }
 

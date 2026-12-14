@@ -18,6 +18,8 @@ public struct ChannelSubscribeEvent: Event {
   public let tier: SubscriptionTier
   /// Whether the subscription was gifted.
   public let isGift: Bool
+  /// Whether the notification is for the start of a free trial.
+  public let isFreeTrial: Bool
 
   /// Creates a `ChannelSubscribeEvent` value.
   public init(
@@ -28,7 +30,8 @@ public struct ChannelSubscribeEvent: Event {
     broadcasterLogin: String,
     broadcasterDisplayName: String,
     tier: SubscriptionTier,
-    isGift: Bool
+    isGift: Bool,
+    isFreeTrial: Bool = false
   ) {
     self.userID = userID
     self.userLogin = userLogin
@@ -38,6 +41,7 @@ public struct ChannelSubscribeEvent: Event {
     self.broadcasterDisplayName = broadcasterDisplayName
     self.tier = tier
     self.isGift = isGift
+    self.isFreeTrial = isFreeTrial
   }
 
   enum CodingKeys: String, CodingKey {
@@ -49,5 +53,6 @@ public struct ChannelSubscribeEvent: Event {
     case broadcasterDisplayName = "broadcasterUserName"
     case tier
     case isGift
+    case isFreeTrial
   }
 }

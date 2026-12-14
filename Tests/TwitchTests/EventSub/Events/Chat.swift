@@ -81,6 +81,7 @@ struct EventSubChatTests {
 
     #expect(notice.subscriptionTier == .tier1)
     #expect(notice.isPrime == false)
+    #expect(notice.isFreeTrial == true)
     #expect(notice.durationMonths == 1)
     #expect(notice.cumulativeMonths == 10)
     #expect(notice.streakMonths == nil)
@@ -102,6 +103,7 @@ struct EventSubChatTests {
 
     #expect(notice.subscriptionTier == .tier1)
     #expect(notice.isPrime == false)
+    #expect(notice.isFreeTrial == false)
     #expect(notice.durationMonths == 1)
     #expect(notice.cumulativeMonths == 10)
     #expect(notice.streakMonths == nil)
@@ -186,11 +188,19 @@ struct EventSubChatTests {
   @Test("Should decode the documented chat notice payloads")
   func documentedChatNoticePayloads() throws {
     let decoder = TwitchClient.makeDecoder()
+    let sub = try decoder.decode(
+      ChannelChatNotificationEvent.SubNotice.self,
+      from: Data(
+        #"{"sub_tier":"1000","is_prime":false,"duration_months":1,"is_free_trial":true}"#.utf8))
+    #expect(sub.isFreeTrial == true)
+
     let resub = try decoder.decode(
       ChannelChatNotificationEvent.ResubNotice.self,
       from: Data(
-        #"{"cumulative_months":2,"duration_months":1,"sub_tier":"1000","is_prime":null}"#.utf8))
+        #"{"cumulative_months":2,"duration_months":1,"sub_tier":"1000","is_prime":null,"is_free_trial":false}"#
+          .utf8))
     #expect(resub.isPrime == nil)
+    #expect(resub.isFreeTrial == false)
 
     let upgrade = try decoder.decode(
       ChannelChatNotificationEvent.GiftPaidUpgradeNotice.self,

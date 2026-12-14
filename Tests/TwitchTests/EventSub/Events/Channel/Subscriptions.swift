@@ -13,7 +13,8 @@ struct EventSubSubscriptionTests {
       with: MockedMessages.channelSubscribe,
       requiringCondition: ["broadcaster_user_id": "111"])
 
-    _ = try #require(message)
+    let received = try #require(message)
+    #expect(received.isFreeTrial == true)
   }
 
   @Test("Should decode channelSubscriptionEnd event")
@@ -23,7 +24,8 @@ struct EventSubSubscriptionTests {
       with: MockedMessages.channelSubscriptionEnd,
       requiringCondition: ["broadcaster_user_id": "111"])
 
-    _ = try #require(message)
+    let received = try #require(message)
+    #expect(received.isFreeTrial == true)
   }
 
   @Test("Should decode channelSubscriptionGift event")

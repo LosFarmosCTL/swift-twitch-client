@@ -5,6 +5,12 @@ Successful CI on main prepares a draft release; publishing remains manual. -->
 
 ## Unreleased
 
+## 1.3.0
+
+### Features
+
+- Add `isFreeTrial` (`is_free_trial`) to Helix `Subscription` and `Subscriber`, EventSub `ChannelSubscribeEvent` and `ChannelSubscriptionEndEvent`, and `ChannelChatNotificationEvent` `SubNotice` and `ResubNotice`, and bump `TwitchIRC` to 2.2.0 for IRC `msg-param-is-free-trial` support.
+
 ## 1.2.0
 
 ### Features
